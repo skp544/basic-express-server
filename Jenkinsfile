@@ -18,7 +18,9 @@ pipeline{
 
         stage ("sending email") {
             steps {
-                mail bcc: '', body: 'Testing is completed', cc: '', from: 'skpsystaldyn@gmail.com', replyTo: '', subject: 'Testing', to: 'iamskp2001@gmail.com'
+                catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+                    mail bcc: '', body: 'Testing is completed', cc: '', from: 'skpsystaldyn@gmail.com', replyTo: '', subject: 'Testing', to: 'iamskp2001@gmail.com'
+                }
             }
         }
 
