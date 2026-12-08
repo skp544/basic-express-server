@@ -15,6 +15,13 @@ pipeline{
                 }
             }
         }
+
+        stage ("sending email") {
+            steps {
+                mail bcc: '', body: 'Testing is completed', cc: '', from: 'skpsystaldyn@gmail.com', replyTo: '', subject: 'Testing', to: 'iamskp2001@gmail.com'
+            }
+        }
+
         stage("finish task") {
             steps{
                 echo "task is finished"
